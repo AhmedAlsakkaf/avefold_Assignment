@@ -6,8 +6,7 @@ A one-page portfolio I built for my application to the [Software Engineer role a
 
 ## About this project
 
-This was a task to build a focused portfolio for one company, working with AI coding agents. The first version was generated with OpenAI Codex. I then redesigned and rebuilt it with Claude Code, directing the design, writing the content and reviewing every change.
-
+This was a task to build a focused portfolio for one company, working with OpenAI Codex coding agent.
 What's on the page:
 
 - **Selected work:** five live projects with real screenshots (Neptune, Quvo, Jumanah, Peak Construction, El Molino Drywall)
