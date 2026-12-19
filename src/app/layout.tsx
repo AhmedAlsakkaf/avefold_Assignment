@@ -13,6 +13,7 @@ const satoshi = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://avefold.ahmedalsakkaf.com"),
   title: "Ahmed Alsakkaf · for AveFold",
   description:
     "Ahmed Alsakkaf, software engineer and product designer. Selected work, experience and why he’s a fit for the AveFold team.",
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     title: "Ahmed Alsakkaf · for AveFold",
     description: "Software engineer and product designer. I understand requirements, design, build and ship.",
     type: "website",
+    url: "/",
   },
 };
 
