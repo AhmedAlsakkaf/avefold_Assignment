@@ -18,7 +18,7 @@ export function Chatbot() {
         <div className="chat-stage">
           <div className="chat-window">
             <div className="chat-window-header">
-              <Image src="/images/avatar-wave.png" alt="" width={720} height={720} />
+              <Image src="/images/avatar-head.png" alt="" width={720} height={720} />
               <div><strong>Ahmed’s portfolio</strong><span><i /> PERSONAL ASSISTANT</span></div>
             </div>
             <div className="chat-conversation" aria-label="Chat preview">

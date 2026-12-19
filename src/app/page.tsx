@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { About } from "@/components/sections/about";
 import { AboutProfile } from "@/components/sections/about-profile";
 import { Chatbot } from "@/components/sections/chatbot";
@@ -13,13 +13,27 @@ import { SiteFooter } from "@/components/site-footer";
 
 type Theme = "light" | "dark";
 
-export default function Home() {
-  const [theme, setTheme] = useState<Theme>("light");
+const THEME_KEY = "avefold-theme";
 
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem("avefold-theme");
-    if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
-  }, []);
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener("avefold-theme-change", onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener("avefold-theme-change", onChange);
+  };
+}
+
+function getThemeSnapshot(): Theme {
+  return window.localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+}
+
+function getServerThemeSnapshot(): Theme {
+  return "light";
+}
+
+export default function Home() {
+  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -46,14 +60,15 @@ export default function Home() {
 
   function toggleTheme() {
     const nextTheme = theme === "light" ? "dark" : "light";
-    setTheme(nextTheme);
-    window.localStorage.setItem("avefold-theme", nextTheme);
+    window.localStorage.setItem(THEME_KEY, nextTheme);
+    window.dispatchEvent(new Event("avefold-theme-change"));
   }
 
   return (
     <div className={`site-shell theme-${theme}`}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader theme={theme} onToggleTheme={toggleTheme} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <SelectedWork />
         <About />

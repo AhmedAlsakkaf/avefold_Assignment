@@ -5,8 +5,9 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "AveFold — Portfolio",
-  description: "A considered collection of work, ideas, and the details in between.",
+  title: "Ahmed | Software Engineer & Product Designer",
+  description: "Meet Ahmed: a software engineer and product designer building thoughtful products, including Quvo and Neptune.",
+  applicationName: "Ahmed Portfolio",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

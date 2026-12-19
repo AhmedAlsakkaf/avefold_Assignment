@@ -4,14 +4,14 @@ export function Hero() {
   return (
     <section className="hero page-gutter section-frame" aria-labelledby="hero-title">
       <div className="hero-greeting">
-        <Image className="greeting-avatar" src="/images/avatar-wave.png" alt="" width={720} height={720} priority />
+        <Image className="greeting-avatar" src="/images/avatar-head.png" alt="" width={720} height={720} priority />
         <span>Hi There!</span>
       </div>
       <div className="hero-copy">
-        <h1 id="hero-title">Heyy AveFold<br />team!</h1>
+        <h1 id="hero-title">Hello, AveFold<br />team.</h1>
       </div>
       <div className="hero-visual" aria-label="Portrait illustration">
-        <Image className="hero-avatar" src="/images/avatar-hero.png" alt="Ahmed smiling and making an OK hand gesture" width={720} height={720} priority />
+        <Image className="hero-avatar" src="/images/avatar-portrait.png" alt="Ahmed smiling and making an OK hand gesture" width={720} height={720} priority />
       </div>
       <div className="hero-profile">
         <p className="hero-name">I’m Ahmed</p>
