@@ -6,7 +6,7 @@ const resumeFacts = [
 
 export function AboutProfile() {
   return (
-    <section className="profile-section page-gutter section-frame" id="profile" aria-labelledby="profile-title">
+    <section className="profile-section page-gutter section-frame scroll-reveal" id="profile" aria-labelledby="profile-title">
       <div className="profile-inner">
         <header className="profile-heading">
           <div>

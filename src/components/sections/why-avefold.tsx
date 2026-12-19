@@ -1,6 +1,6 @@
 export function WhyAveFold() {
   return (
-    <section className="fit-section page-gutter section-frame" id="why-avefold" aria-labelledby="fit-title">
+    <section className="fit-section page-gutter section-frame scroll-reveal" id="why-avefold" aria-labelledby="fit-title">
       <div className="fit-inner">
         <h2 className="fit-title" id="fit-title">Why joining AveFold?</h2>
         <p className="fit-intro">I believe I’m a strong fit for this role: a full stack software engineer who’s ready to grow and learn with a small team. I learn quickly, take pride in delivering high quality work, and bring experience across UI/UX design and full stack development, backed by a degree in software engineering. That perspective helps me turn business ideas into thoughtful, practical products.</p>

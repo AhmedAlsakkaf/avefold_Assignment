@@ -51,8 +51,8 @@ The portfolio supports light and dark modes with the same layout and hierarchy. 
 
 ## Page sections
 
-The homepage is assembled from one component per section: hero, selected work, about statement, why AveFold, profile and Quvo story, and contact. The hero, about statement, application story, and profile section follow the supplied draft references; later references can refine the remaining components.
+The homepage is assembled from one component per section: hero, selected work, about statement, why AveFold, profile and Quvo story, chatbot preview, and contact, with a separate site footer. The hero, about statement, application story, profile, chatbot, and contact follow the supplied draft references; later references can refine the remaining components.
 
 ## Content status
 
-The supplied images are draft references. The Neptune case study visual is a typographic cover until project screenshots are available. Contact details are intentionally omitted until the correct address is available.
+The chatbot section is a visual preview with navigation prompts; live answers await the personal knowledge guide and Gemini API setup. The contact form is a visual preview; message delivery awaits the choice and configuration of an email provider. The Neptune case study visual is a typographic cover until project screenshots are available.

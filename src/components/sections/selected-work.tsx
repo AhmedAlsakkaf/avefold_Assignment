@@ -5,7 +5,7 @@ const workNotes = [
 
 export function SelectedWork() {
   return (
-    <section className="work-section page-gutter section-frame" id="work" aria-labelledby="work-title">
+    <section className="work-section page-gutter section-frame scroll-reveal" id="work" aria-labelledby="work-title">
       <div className="section-heading">
         <div><div className="eyebrow"><span className="eyebrow-line" /> A FEW THINGS I’VE MADE</div><h2 id="work-title">Selected work<span className="blue-period">.</span></h2></div>
         <p>Two products shaped by real needs: a better way to prepare for exams and a digital EHSS system.</p>
