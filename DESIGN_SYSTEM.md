@@ -1,58 +1,45 @@
-# AveFold portfolio design system
+# Design system
 
-An editorial portfolio system for presenting a person, their work, and their reasons for joining a team. The visual language is calm, direct, and personal: generous whitespace, confident type, fine rules, purposeful color, and the supplied illustrated portraits. Avoid decorative icon tiles, emoji, stock gradients, and generic AI-generated imagery.
+Quiet, editorial and personal. Big light type, generous space, one accent, real work. The avatars carry the personality, so the interface stays calm around them.
 
-## Color
+## Principles
 
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| Background | `#FFFFFF` | `#222222` | Main page canvas |
-| Surface | `#F5F5F3` | `#2C2C2B` | Quiet section contrast |
-| Surface strong | `#DADADA` | `#393938` | Secondary neutral, dividers, subtle emphasis |
-| Text | `#222222` | `#F5F5F3` | Primary copy |
-| Muted text | `#767676` | `#A5A5A2` | Supporting copy and labels |
-| Primary | `#1B2F6A` | `#A9B9F0` | Links, actions, small highlights |
-| Fine rule | `#E1E1DF` | `#41413F` | Section and component dividers |
-| About canvas | `#222222` | `#222222` | High contrast statement section |
-| Why AveFold canvas | `#DADADA` | `#2C2C2B` | Application story and featured project |
+- **Type does the work.** Headlines are Inter Light (300) at large sizes with tight negative tracking. No uppercase labels, no decorative badges.
+- **One idea per screen.** Each section has a heading and only the copy it needs.
+- **Avatars match the moment.** Each pose is used once, where its emotion fits (table below).
+- **Motion is for reading.** Text rises from a mask, the statement lights up as you scroll, and cards stack. Everything respects `prefers-reduced-motion`.
 
-Keep the bright blue focused on interactive states and small accents. Dark mode shifts the primary blue to a lighter tint for legibility; the source brand color remains `#1B2F6A`.
+## Tokens (`src/app/globals.css`)
 
-## Typography
+| Token | Light | Dark |
+|---|---|---|
+| `--bg` | `#f3f3f1` | `#0b0b0b` |
+| `--bg-elev` | `#ffffff` | `#151515` |
+| `--ink` / `--ink-2` | `#0d0d0d` / `#3a3a37` | `#ededea` / `#c3c3be` |
+| `--muted` / `--faint` | `#73736e` / `#a8a8a2` | `#8a8a85` / `#595956` |
+| `--accent` | `#2443c9` | `#8fa6ff` |
+| `--navy` (avatar sweater) | `#1b2f6a` | `#1b2f6a` |
 
-Use Inter with a sans-serif system fallback. Display headings use medium weight, tight leading, and negative tracking. Small labels are uppercase with expanded tracking. Georgia is reserved for occasional editorial supporting copy.
+Type scale: `--fs-display` (hero), `--fs-h2` (section titles), `--fs-h3`, `--fs-lead`, `--fs-body-lg`, `--fs-body`, `--fs-small`. Display and H2 use weight 300 with -0.055em tracking. Radii: 999px for pills and buttons, 14px for inputs, 24–40px for cards.
 
-| Style | Size | Weight | Tracking | Line height |
-| --- | --- | --- | --- | --- |
-| H1 | `clamp(44px, 4.9vw, 70px)` | 500 | `-0.075em` | `1.12` |
-| H2 | `clamp(42px, 5vw, 68px)` | 500 | `-0.065em` | `1.02` |
-| H3 | `clamp(26px, 3vw, 34px)` | 500 | `-0.04em` | `1.15` |
-| H4 | 20px | 500 | `-0.02em` | `1.3` |
-| Body 1 | 16px | 400 | normal | `1.75` |
-| Body 2 | 14px | 400 | normal | `1.8` |
-| Body 3 | 12px | 400 | normal | `1.8` |
-| Lead | 19px | 400 | normal | `1.5` |
-| Label | 8–9px | 600 | `.12–.15em` | `1.5` |
+## Avatar map (`public/avatars`)
 
-On small screens, display sizes use `clamp()` and body text stays at least 12px wherever practical. The supplied type scale called out unusually negative `-7` / `-8` tracking; the implementation interprets those as approximately `-.07em` / `-.08em`, rather than literal CSS pixels.
-
-## Layout and components
-
-- Use a centered content width up to 1600px with responsive page gutters.
-- Separate major sections with whitespace or a single-pixel rule, not stacked cards.
-- Use square corners for work art and buttons; reserve circles for small identity and action marks.
-- Use icon strokes only when an icon improves recognition. Never put an icon inside a shadowed container.
-- Provide visible hover states and keyboard focus. Respect reduced-motion preferences.
-- Use responsive one-column layouts on narrow screens.
+| File | Pose | Used in |
+|---|---|---|
+| `wink` | Winking head | Header, statement pill, chat header |
+| `ok` | OK sign | Hero |
+| `rock` | Rock on | Statement pill, contact success |
+| `ready` | Fists up | Why AveFold |
+| `calm` | Hands together | About |
+| `wow` | Surprised | Ask me anything |
+| `point` | Pointing at you | Contact |
+| `sad` | Tear | Chat and form errors |
+| `nope` | Thumbs down | 404 page |
 
 ## Theme
 
-The portfolio supports light and dark modes with the same layout and hierarchy. Theme choice is stored in local storage. Colors are defined as CSS variables in `src/app/globals.css` and referenced by all sections.
+`src/app/layout.tsx` runs an inline script in `<head>` before first paint. It reads `localStorage.theme` (falling back to the system preference) and sets `data-theme` on `<html>`, so there's no light flash on reload. The toggle uses the View Transitions API for a circular reveal, with an instant switch as the fallback.
 
-## Page sections
+## Icons
 
-The homepage is assembled from one component per section: hero, selected work, about statement, why AveFold, profile and Quvo story, chatbot preview, and contact, with a separate site footer. The hero, about statement, application story, profile, chatbot, and contact follow the supplied draft references; later references can refine the remaining components.
-
-## Content status
-
-The chatbot section is a visual preview with navigation prompts; live answers await the personal knowledge guide and Gemini API setup. The contact form is a visual preview; message delivery awaits the choice and configuration of an email provider. The Neptune case study visual is a typographic cover until project screenshots are available.
+Hugeicons (stroke rounded) from Iconify, inlined into `src/components/ui/icon.tsx` so nothing loads at runtime. To add one, generate its SVG body from `@iconify-json/hugeicons` and add it to the `paths` map.

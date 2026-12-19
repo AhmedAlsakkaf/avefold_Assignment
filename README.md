@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ahmed Alsakkaf · portfolio for AveFold
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router), React 19, `motion` for animation, `lenis` for smooth scrolling.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # add keys (see below)
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app/page.tsx`: sections in order (hero, statement, work, why, about, ask, contact)
+- `src/lib/content.ts`: all page copy and project data in one place
+- `content/knowledge.md`: the chatbot's knowledge base (edit this to change what it knows)
+- `src/app/api/chat`: streams answers from Gemini, grounded in the knowledge base
+- `src/app/api/contact`: validates the form and sends it through Resend
+- `public/avatars`, `public/work`: avatar poses and real project screenshots
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+| Variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Enables the chatbot. Without it, the chat replies that it isn't connected yet. |
+| `GEMINI_MODEL` | Optional; defaults to `gemini-flash-latest`. |
+| `RESEND_API_KEY` | Enables the contact form. Without it, the form asks visitors to email directly. |
+| `CONTACT_TO_EMAIL` | Inbox for messages (defaults to the public email). |
+| `CONTACT_FROM_EMAIL` | Sender on a Resend-verified domain. The default `onboarding@resend.dev` only delivers to the Resend account owner's email. |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `DESIGN_SYSTEM.md` for tokens, type and the avatar map.
