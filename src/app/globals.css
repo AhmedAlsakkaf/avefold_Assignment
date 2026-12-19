@@ -424,6 +424,17 @@ html.lenis [id] {
   padding-bottom: 3px;
   transition: background-size 0.5s var(--ease-out);
 }
+/* Bigger touch area for small text links and buttons, without changing their look. */
+.link-arrow,
+.footer-bottom button {
+  position: relative;
+}
+.link-arrow::after,
+.footer-bottom button::after {
+  content: "";
+  position: absolute;
+  inset: -10px -6px;
+}
 .link-arrow:hover {
   background-size: 100% 1px;
 }
@@ -1702,7 +1713,7 @@ textarea.input {
 }
 .footer-wordmark {
   margin: clamp(56px, 8vw, 120px) 0 0;
-  font-size: clamp(3rem, 12vw, 14rem);
+  font-size: clamp(2rem, 11.6vw, 14rem);
   font-weight: 300;
   line-height: 0.85;
   letter-spacing: -0.05em;
@@ -1757,13 +1768,15 @@ textarea.input {
     display: none;
   }
   .hero-title {
-    grid-column: 1 / span 9;
+    grid-column: 1 / span 8;
+    font-size: min(var(--fs-display), 8vw);
   }
   .hero-visual {
-    grid-column: 4 / span 6;
+    grid-column: 6 / span 4;
+    height: min(54svh, 520px);
   }
   .hero-intro {
-    grid-column: 9 / span 4;
+    grid-column: 10 / span 3;
   }
 }
 
@@ -1835,7 +1848,13 @@ textarea.input {
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
     scroll-padding-inline: var(--gutter);
+    /* Only ever scroll sideways: vertical swipes must pass through to the page.
+       The bottom padding leaves room for the cards' rise-in animation. */
     overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 48px;
+    margin-bottom: -48px;
+    touch-action: pan-x pan-y;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
@@ -1856,8 +1875,8 @@ textarea.input {
   .slider-dots button {
     display: grid;
     place-items: center;
-    width: 22px;
-    height: 22px;
+    width: 32px;
+    height: 32px;
     padding: 0;
     border: 0;
     background: none;
@@ -1913,6 +1932,8 @@ textarea.input {
     width: clamp(130px, 30vw, 240px);
   }
   .why-panel {
+    width: min(100%, 420px);
+    margin-inline: auto;
     aspect-ratio: 4 / 3.4;
   }
   .ask-copy .avatar-card-wrap,
@@ -1967,9 +1988,16 @@ textarea.input {
     border: 0;
     background: none;
   }
+  /* On phones the chat must never trap the page: it stays shorter than the
+     screen, and once the messages reach their end the swipe scrolls the page. */
   .chat-card {
-    min-height: 480px;
+    height: min(560px, 74svh);
+    min-height: 440px;
     border-radius: 24px;
+  }
+  .chat-log,
+  .lenis.lenis-smooth .chat-log[data-lenis-prevent] {
+    overscroll-behavior-y: auto;
   }
   .browser-bar {
     height: 24px;
