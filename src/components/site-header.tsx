@@ -14,7 +14,8 @@ export function SiteHeader({ theme, onToggleTheme }: SiteHeaderProps) {
       </a>
       <nav className="main-nav" aria-label="Main navigation">
         <a href="#work">Work</a>
-        <a href="#about">About</a>
+        <a href="#profile">About</a>
+        <a href="#why-avefold">Why AveFold</a>
         <a href="#contact">Contact</a>
       </nav>
       <div className="header-actions">

@@ -14,6 +14,7 @@ An editorial portfolio system for presenting a person, their work, and their rea
 | Primary | `#1B2F6A` | `#A9B9F0` | Links, actions, small highlights |
 | Fine rule | `#E1E1DF` | `#41413F` | Section and component dividers |
 | About canvas | `#222222` | `#222222` | High contrast statement section |
+| Why AveFold canvas | `#DADADA` | `#2C2C2B` | Application story and featured project |
 
 Keep the bright blue focused on interactive states and small accents. Dark mode shifts the primary blue to a lighter tint for legibility; the source brand color remains `#1B2F6A`.
 
@@ -50,8 +51,8 @@ The portfolio supports light and dark modes with the same layout and hierarchy. 
 
 ## Page sections
 
-The homepage is assembled from one component per section: hero, selected work, about, why AveFold, and contact. The hero and about sections follow the supplied Figma references; later section references can refine the remaining components.
+The homepage is assembled from one component per section: hero, selected work, about statement, why AveFold, profile and Quvo story, and contact. The hero, about statement, application story, and profile section follow the supplied draft references; later references can refine the remaining components.
 
 ## Content status
 
-The workspace currently has no Figma export or personal profile notes. Work and motivation copy is draft content until the real case studies and application story are supplied. Contact details are intentionally omitted until the correct address is available.
+The supplied images are draft references. The Neptune case study visual is a typographic cover until project screenshots are available. Contact details are intentionally omitted until the correct address is available.

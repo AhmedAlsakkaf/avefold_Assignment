@@ -1,6 +1,6 @@
 export function About() {
   return (
-    <section className="about-section page-gutter section-frame" id="about" aria-labelledby="about-title">
+    <section className="about-section page-gutter section-frame" id="about-intro" aria-labelledby="about-title">
       <h2 className="about-statement" id="about-title">
         <span className="about-line">So basically <span className="about-pill" aria-hidden="true" /> I’m a Software Engineer who</span>
         <span className="about-line">could transform your <span className="about-pill" aria-hidden="true" /> business ideas into a</span>

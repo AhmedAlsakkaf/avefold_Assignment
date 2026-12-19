@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { About } from "@/components/sections/about";
+import { AboutProfile } from "@/components/sections/about-profile";
 import { Contact } from "@/components/sections/contact";
 import { Hero } from "@/components/sections/hero";
 import { WhyAveFold } from "@/components/sections/why-avefold";
@@ -32,6 +33,7 @@ export default function Home() {
         <SelectedWork />
         <About />
         <WhyAveFold />
+        <AboutProfile />
         <Contact />
       </main>
       <footer className="site-footer page-gutter">

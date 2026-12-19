@@ -1,7 +1,6 @@
 const workNotes = [
-  { number: "01", title: "A clearer way forward", type: "DIGITAL PRODUCT · CASE STUDY", color: "work-swatch-blue", mark: "01" },
-  { number: "02", title: "Making the complex feel simple", type: "BRAND & EXPERIENCE · CASE STUDY", color: "work-swatch-sand", mark: "02" },
-  { number: "03", title: "Small details, lasting impact", type: "EXPERIMENTS · IN PROGRESS", color: "work-swatch-ink", mark: "03" },
+  { number: "01", title: "Neptune", type: "EHSS SYSTEM · CODESWIFT PRODUCT", detail: "UI/UX DESIGN", color: "work-swatch-blue", mark: "N", caption: "EHSS MANAGEMENT SYSTEM", href: "#why-avefold" },
+  { number: "02", title: "Quvo", type: "TOEFL + IELTS PREPARATION", detail: "CO-FOUNDER · PRODUCT DEVELOPMENT", color: "work-swatch-sand", mark: "Q", caption: "ONLINE TEST PREP", href: "#profile" },
 ];
 
 export function SelectedWork() {
@@ -9,22 +8,24 @@ export function SelectedWork() {
     <section className="work-section page-gutter section-frame" id="work" aria-labelledby="work-title">
       <div className="section-heading">
         <div><div className="eyebrow"><span className="eyebrow-line" /> A FEW THINGS I’VE MADE</div><h2 id="work-title">Selected work<span className="blue-period">.</span></h2></div>
-        <p>Good work starts with a good question. Here are a few places I’ve followed one.</p>
+        <p>Two products shaped by real needs: a better way to prepare for exams and a digital EHSS system.</p>
       </div>
       <div className="work-grid">
         {workNotes.map((item) => (
           <article className="work-card" key={item.number}>
-            <div className={`work-art ${item.color}`}>
-              <span className="work-art-index">{item.number} — SELECTED WORK</span>
-              <span className="work-art-mark" aria-hidden="true">{item.mark}</span>
-              <span className="work-art-caption">CASE STUDY<br />COMING INTO FOCUS</span>
-              <span className="work-open" aria-hidden="true">↗</span>
-            </div>
-            <div className="work-card-info"><div><span className="work-type">{item.type}</span><h3>{item.title}</h3></div><span className="work-number">{item.number}</span></div>
+            <a className="work-card-link" href={item.href}>
+              <div className={`work-art ${item.color}`} aria-hidden="true">
+                <span className="work-art-index">{item.number} — SELECTED WORK</span>
+                <span className="work-art-mark">{item.mark}</span>
+                <span className="work-art-caption">{item.caption}<br />{item.detail}</span>
+                <span className="work-open">↗</span>
+              </div>
+              <div className="work-card-info"><div><span className="work-type">{item.type}</span><h3>{item.title}</h3></div><span className="work-number">{item.number}</span></div>
+            </a>
           </article>
         ))}
       </div>
-      <p className="work-note"><span className="note-star" aria-hidden="true">+</span> Case studies are being gathered. Check back soon for the full stories.</p>
+      <p className="work-note">Select a project to read its story, context, and my contribution.</p>
     </section>
   );
 }
