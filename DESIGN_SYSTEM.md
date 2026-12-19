@@ -13,6 +13,7 @@ An editorial portfolio system for presenting a person, their work, and their rea
 | Muted text | `#767676` | `#A5A5A2` | Supporting copy and labels |
 | Primary | `#1B2F6A` | `#A9B9F0` | Links, actions, small highlights |
 | Fine rule | `#E1E1DF` | `#41413F` | Section and component dividers |
+| About canvas | `#222222` | `#222222` | High contrast statement section |
 
 Keep the bright blue focused on interactive states and small accents. Dark mode shifts the primary blue to a lighter tint for legibility; the source brand color remains `#1B2F6A`.
 
@@ -22,7 +23,7 @@ Use Inter with a sans-serif system fallback. Display headings use medium weight,
 
 | Style | Size | Weight | Tracking | Line height |
 | --- | --- | --- | --- | --- |
-| H1 | `clamp(56px, 7vw, 98px)` | 500 | `-0.075em` | `.98` |
+| H1 | `clamp(44px, 4.9vw, 70px)` | 500 | `-0.075em` | `1.12` |
 | H2 | `clamp(42px, 5vw, 68px)` | 500 | `-0.065em` | `1.02` |
 | H3 | `clamp(26px, 3vw, 34px)` | 500 | `-0.04em` | `1.15` |
 | H4 | 20px | 500 | `-0.02em` | `1.3` |
@@ -49,7 +50,7 @@ The portfolio supports light and dark modes with the same layout and hierarchy. 
 
 ## Page sections
 
-The homepage is assembled from one component per section: hero, selected work, about, why AveFold, and contact. This keeps each section easy to revise when the real portfolio notes and Figma reference are added.
+The homepage is assembled from one component per section: hero, selected work, about, why AveFold, and contact. The hero and about sections follow the supplied Figma references; later section references can refine the remaining components.
 
 ## Content status
 
