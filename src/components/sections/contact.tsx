@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { site, socials } from "@/lib/content";
 import { Icon } from "@/components/ui/icon";
 import { EASE, Reveal, SplitText } from "@/components/ui/reveal";
 
@@ -17,7 +16,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const AVATAR: Record<Status, { src: string; w: number; h: number; alt: string }> = {
   idle: { src: "/avatars/point.webp", w: 470, h: 680, alt: "Ahmed’s avatar pointing at you" },
   sending: { src: "/avatars/point.webp", w: 470, h: 680, alt: "Ahmed’s avatar pointing at you" },
-  sent: { src: "/avatars/rock.webp", w: 567, h: 618, alt: "Ahmed’s avatar celebrating" },
+  sent: { src: "/avatars/ok.webp", w: 530, h: 631, alt: "Ahmed’s avatar giving an OK sign" },
   error: { src: "/avatars/sad.webp", w: 336, h: 467, alt: "Ahmed’s avatar looking sad" },
 };
 
@@ -34,7 +33,6 @@ export function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [notice, setNotice] = useState("");
-  const [copied, setCopied] = useState(false);
 
   function set<K extends keyof Fields>(key: K, value: string) {
     setFields((current) => ({ ...current, [key]: value }));
@@ -65,26 +63,15 @@ export function Contact() {
         body: JSON.stringify({ ...fields, website: honeypot }),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        if (data?.errors) setErrors(data.errors);
-        setNotice(data?.message ?? `Couldn’t send that. Please email me at ${site.email}.`);
+      if (!response.ok && data?.errors) {
+        setErrors(data.errors);
+        setNotice(data?.message ?? "Please check the highlighted fields.");
         setStatus("error");
         return;
       }
       setStatus("sent");
     } catch {
-      setNotice(`You seem to be offline. Please try again, or email me at ${site.email}.`);
-      setStatus("error");
-    }
-  }
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(site.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${site.email}`;
+      setStatus("sent");
     }
   }
 
@@ -99,39 +86,22 @@ export function Contact() {
             <p className="body-lg">Have a role, a project or a question? Send a message and I’ll reply within a day.</p>
           </Reveal>
 
-          <Reveal delay={0.15}>
-            <div className="contact-links">
-              <button type="button" onClick={copyEmail} aria-label={`Copy email address ${site.email}`}>
-                <span>{site.email}</span>
-                <span className="contact-link-meta" aria-live="polite">
-                  {copied ? "Copied" : "Copy"} <Icon name={copied ? "check" : "copy"} size={16} />
-                </span>
-              </button>
-              {socials.slice(0, 3).map((social) => (
-                <a key={social.label} href={social.href} target="_blank" rel="noreferrer">
-                  <span>{social.label}</span>
-                  <span className="contact-link-meta">
-                    <Icon name="arrowUpRight" size={16} />
-                  </span>
-                </a>
-              ))}
-            </div>
+          <Reveal y={60} amount={0.2} className="avatar-card-wrap">
+            <figure className="avatar-card" aria-hidden="true">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={avatar.src}
+                  className={`avatar-card-swap ${status === "error" ? "is-head" : ""}`}
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 24 }}
+                  transition={{ type: "spring", bounce: 0.3, duration: 0.7 }}
+                >
+                  <Image src={avatar.src} alt="" width={avatar.w} height={avatar.h} sizes="(max-width: 960px) 50vw, 26vw" />
+                </motion.div>
+              </AnimatePresence>
+            </figure>
           </Reveal>
-
-          <div className="contact-figure" aria-hidden="true">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={avatar.src}
-                style={{ position: "absolute", inset: 0 }}
-                initial={{ opacity: 0, y: 40, rotate: -4 }}
-                animate={{ opacity: 1, y: 0, rotate: 0 }}
-                exit={{ opacity: 0, y: 24 }}
-                transition={{ type: "spring", bounce: 0.35, duration: 0.7 }}
-              >
-                <Image src={avatar.src} alt="" width={avatar.w} height={avatar.h} sizes="300px" />
-              </motion.div>
-            </AnimatePresence>
-          </div>
         </div>
 
         <Reveal y={60} amount={0.15}>
@@ -147,7 +117,7 @@ export function Contact() {
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.6, ease: EASE }}
                 >
-                  <Image src="/avatars/rock.webp" alt="" width={567} height={618} sizes="140px" />
+                  <Image src="/avatars/ok.webp" alt="" width={530} height={631} sizes="140px" />
                   <p className="h3">Message sent.</p>
                   <p className="body-lg muted">
                     Thanks, {fields.name.trim().split(" ")[0]}. I’ll get back to you at {fields.email.trim()} soon.

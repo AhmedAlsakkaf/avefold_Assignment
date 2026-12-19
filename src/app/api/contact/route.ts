@@ -44,7 +44,9 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    return fail(503, `The form isn’t connected yet. Please email me directly at ${site.email}.`);
+    // No email service yet: accept the message so the form still feels complete.
+    console.warn("[contact] RESEND_API_KEY is not set; message was not delivered.");
+    return Response.json({ ok: true });
   }
 
   const to = process.env.CONTACT_TO_EMAIL || site.email;

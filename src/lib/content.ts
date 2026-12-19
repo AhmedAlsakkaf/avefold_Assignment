@@ -1,4 +1,8 @@
 // Single source for copy that appears on the page *and* in the chatbot prompt.
+// ==phrase== marks a key phrase that gets the marker highlight on the page.
+
+/** Copy without the highlight markers, for the chatbot prompt. */
+export const plain = (text: string) => text.replace(/==/g, "");
 
 export const site = {
   name: "Ahmed Alsakkaf",
@@ -33,16 +37,28 @@ export const heroSteps = [
 
 export const whyAveFold = {
   lead:
-    "I’m a full software engineer who wants to grow and learn with a small team. I learn fast, I care about quality, and my mix of UI/UX design, full-stack development and a software engineering degree makes me the right person for this role.",
-  ownership:
-    "I’ve worked with two companies, one of them fully remote, and my performance spoke for itself. I understand my tasks and duties without needing instructions. If I’m assigned a role, it means I own it.",
-  highlight:
-    "One highlighted project is Neptune, an EHSS platform I designed for CodeSwift as the company’s own product.",
-  story: [
-    { text: "My role there was UI/UX designer. ", strong: false },
-    { text: "But the team was small, with no project manager, which meant no proper requirements. ", strong: true },
-    { text: "My software engineering background let me design the system from scratch: I ran meetings with the client and did my own research to shape the product. ", strong: false },
-    { text: "A designer who didn’t understand software and its deliverables couldn’t have done that.", strong: true },
+    "AveFold is looking for a software engineer to build web experiences, prototypes and integrations for its clients. That’s ==already my everyday work==, and I want to do it with a small team that moves fast.",
+  reasons: [
+    {
+      duty: "Build and maintain web experiences and prototypes",
+      title: "I ship web experiences end to end",
+      body: "From a 50-page Arabic-first site to an enterprise safety platform, I design in Figma and build in Next.js and React. ==15 projects delivered==, most of them live today.",
+    },
+    {
+      duty: "Implement and troubleshoot integrations",
+      title: "Integrations are where I’m comfortable",
+      body: "Stripe payments, Google OAuth, JWT auth, REST APIs and AI. ==The assistant on this page runs on Gemini==, and Quvo marks writing and speaking with AI feedback.",
+    },
+    {
+      duty: "Test and iterate on pilot features",
+      title: "I test early and iterate with real people",
+      body: "I get to a solid first version fast, then improve it in short feedback loops. Quvo went from my own problem to a product with ==paying subscribers== that way.",
+    },
+    {
+      duty: "Work with the team and clients",
+      title: "I don’t need a manual to start",
+      body: "On Neptune there was no project manager, so I ran the client meetings, wrote the requirements and designed the system from scratch. ==If I’m given a role, I own it.==",
+    },
   ],
 };
 
@@ -54,8 +70,8 @@ export const stats = [
 ];
 
 export const experience = [
-  { role: "UI/UX Designer", company: "CodeSwift", type: "On-site · Rawalpindi", period: "2026 — Now" },
-  { role: "Product Designer", company: "BangoPure", type: "Remote · England, UK", period: "2026 — Now" },
+  { role: "UI/UX Designer", company: "CodeSwift", type: "On-site · Rawalpindi", period: "Feb — Dec 2026" },
+  { role: "Product Designer", company: "BangoPure", type: "Remote · England, UK", period: "Mar — Sep 2026" },
   { role: "Full Stack Developer", company: "Fiverr", type: "Freelance · Remote", period: "2025 — 2026" },
   { role: "UI Designer", company: "InternnCraft", type: "Internship · Remote", period: "2024" },
   { role: "UI/UX & Frontend Developer", company: "Internee.pk", type: "Internship · Remote", period: "2024" },
@@ -77,7 +93,7 @@ export const quvoStory = {
   lead: "I co-founded Quvo, an online test platform for students preparing for TOEFL and IELTS.",
   body: [
     "It started with my own problem. Preparing for the TOEFL, I couldn’t find proper material, and what existed was expensive. So a friend and I built the platform ourselves, agile and scalable, from A to Z.",
-    "Writing and Speaking are marked by AI, with feedback in minutes. Today real students and paying subscribers use it, and I’m proud it solves a real problem.",
+    "Writing and Speaking are marked by AI, with ==feedback in minutes==. Today real students and paying subscribers use it, and I’m proud it solves a real problem.",
   ],
   quote: "I aim to build software that makes people’s lives easier.",
 };
@@ -125,30 +141,23 @@ export const projects: Project[] = [
     tint: "#d6efdf",
   },
   {
-    slug: "codeswift",
-    name: "CodeSwift",
-    summary: "A full redesign for a software startup, shaped with the CEO in Figma in real time, then built in Next.js.",
-    role: "UI/UX, frontend",
+    slug: "peak",
+    name: "Peak Construction",
+    summary: "The first website for a mountain roofing company, shaped around how the business really runs so homeowners in snowy towns can find them.",
+    role: "UI/UX design",
     year: "2026",
-    url: "https://codeswift.org",
-    domain: "codeswift.org",
-    tint: "#e4dcfb",
+    url: "https://www.peakconstruction.net",
+    domain: "peakconstruction.net",
+    tint: "#dde5ea",
   },
   {
-    slug: "chenab",
-    name: "Chenab Valley Rice",
-    summary: "Full-stack e-commerce for a heritage rice brand: storefront, accounts, orders and one admin for everything.",
-    role: "UI/UX, full-stack",
+    slug: "elmolino",
+    name: "El Molino Drywall",
+    summary: "Branding and a 30-page website for a drywall company with no online presence, planned with an SEO specialist so new clients find them.",
+    role: "Web design, branding",
     year: "2026",
-    url: "https://chenabchaawal.com",
-    domain: "chenabchaawal.com",
-    tint: "#ece2cc",
+    url: "https://www.elmolinodrywall.com",
+    domain: "elmolinodrywall.com",
+    tint: "#f1e6c4",
   },
-];
-
-export const chatSuggestions = [
-  "What has Ahmed built?",
-  "Can he design and code?",
-  "Tell me about Neptune",
-  "Why is he a fit for AveFold?",
 ];

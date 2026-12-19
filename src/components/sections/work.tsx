@@ -1,15 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion } from "motion/react";
 import { useRef, type CSSProperties } from "react";
 import { projects, site, type Project } from "@/lib/content";
 import { Icon } from "@/components/ui/icon";
-import { Reveal, SplitText } from "@/components/ui/reveal";
+import { EASE, Reveal, SplitText } from "@/components/ui/reveal";
+import { SliderDots } from "@/components/ui/slider-dots";
 
 export function Work() {
-  const stackRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: stackRef, offset: ["start start", "end end"] });
+  const trackRef = useRef<HTMLDivElement>(null);
 
   return (
     <section className="section work" id="work" aria-labelledby="work-title">
@@ -23,92 +23,65 @@ export function Work() {
           </Reveal>
         </div>
 
-        <div className="work-stack" ref={stackRef}>
+        <div className="work-grid slider" ref={trackRef}>
           {projects.map((project, i) => (
-            <WorkCard key={project.slug} project={project} index={i} total={projects.length} progress={scrollYProgress} />
+            <WorkCard key={project.slug} project={project} index={i} />
           ))}
         </div>
+        <SliderDots track={trackRef} count={projects.length} label="Projects" />
       </div>
     </section>
   );
 }
 
-function WorkCard({ project, index, total, progress }: { project: Project; index: number; total: number; progress: MotionValue<number> }) {
-  // As later cards slide over, earlier ones recede a little.
-  const start = index / total;
-  const scale = useTransform(progress, [start, 1], [1, 1 - (total - index - 1) * 0.035]);
-  const phoneY = useTransform(progress, [Math.max(0, start - 0.2), start + 0.2], [60, -10]);
-
+function WorkCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article
+    <motion.article
       className="work-card"
-      style={{ "--stack-offset": `${index * 14}px`, "--tint": project.tint } as CSSProperties}
+      style={{ "--tint": project.tint } as CSSProperties}
       aria-labelledby={`work-${project.slug}`}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 1, ease: EASE, delay: index === 0 ? 0 : ((index - 1) % 2) * 0.08 }}
     >
-      <motion.div className="work-card-inner" style={{ scale }}>
-        <div className="work-info">
-          <div>
-            <span className="work-index">{String(index + 1).padStart(2, "0")}</span>
-            <h3 className="work-title" id={`work-${project.slug}`}>
-              {project.name}
-            </h3>
-            <p className="work-desc">{project.summary}</p>
+      <a className="work-visual" href={project.url} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+        <div className="browser">
+          <div className="browser-bar">
+            <span className="browser-dots">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="browser-url">{project.domain}</span>
+            <span />
           </div>
-          <div className="work-foot">
-            <dl className="work-meta">
-              <div>
-                <dt>Role</dt>
-                <dd>{project.role}</dd>
-              </div>
-              <div>
-                <dt>Year</dt>
-                <dd>{project.year}</dd>
-              </div>
-            </dl>
-            <a className="link-arrow" href={project.url} target="_blank" rel="noreferrer">
-              Visit {project.domain} <Icon name="arrowUpRight" size={18} />
-            </a>
+          <div className="browser-shot">
+            <Image
+              src={`/work/${project.slug}-d.webp`}
+              alt=""
+              fill
+              sizes={index === 0 ? "(max-width: 960px) 84vw, 92vw" : "(max-width: 960px) 84vw, 46vw"}
+            />
           </div>
         </div>
+      </a>
 
-        <a
-          className="work-visual"
-          href={project.url}
-          target="_blank"
-          rel="noreferrer"
-          data-cursor-label="Visit"
-          aria-label={`Open ${project.name} live site`}
-          tabIndex={-1}
-        >
-          <div className="browser">
-            <div className="browser-bar">
-              <span className="browser-dots" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="browser-url">{project.domain}</span>
-              <span />
-            </div>
-            <div className="browser-shot">
-              <Image
-                src={`/work/${project.slug}-d.webp`}
-                alt={`${project.name} website on desktop`}
-                fill
-                sizes="(max-width: 960px) 92vw, 52vw"
-              />
-            </div>
-          </div>
-          <motion.div className="phone-wrap" style={{ y: phoneY }}>
-            <div className="phone">
-              <div className="phone-screen">
-                <span className="phone-island" />
-                <Image src={`/work/${project.slug}-m.webp`} alt={`${project.name} website on mobile`} fill sizes="(max-width: 960px) 26vw, 14vw" />
-              </div>
-            </div>
-          </motion.div>
-        </a>
-      </motion.div>
-    </article>
+      <div className="work-body">
+        <div className="work-row">
+          <h3 className="work-title" id={`work-${project.slug}`}>
+            {project.name}
+          </h3>
+          <span className="work-year">{project.year}</span>
+        </div>
+        <p className="work-desc">{project.summary}</p>
+        <div className="work-foot">
+          <span className="work-role">{project.role}</span>
+          <a className="link-arrow" href={project.url} target="_blank" rel="noreferrer">
+            {project.domain} <Icon name="arrowUpRight" size={16} />
+          </a>
+        </div>
+      </div>
+    </motion.article>
   );
 }

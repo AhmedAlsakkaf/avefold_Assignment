@@ -25,7 +25,7 @@ This file is the single source of truth for the chatbot on www.ahmedalsakkaf.com
 | Based in | Rawalpindi–Islamabad, Pakistan (time zone UTC+5) |
 | Works with | Clients in Europe, the US and the Gulf, remote and on-site |
 | Education | B.S. Software Engineering, COMSATS University Islamabad, 2022–2026 |
-| Current roles | UI/UX Designer at CodeSwift (on-site, Rawalpindi) and Product/UI-UX Designer at BangoPure (remote, England, UK) |
+| Recent roles | UI/UX Designer at CodeSwift (on-site, Rawalpindi, Feb–Dec 2026) and Product/UI-UX Designer at BangoPure (remote, England, UK, Mar–Sep 2026). Both have ended. |
 | Own product | Co-founder of **Quvo** (quvoprep.com), a TOEFL iBT practice platform |
 | Projects delivered | 15 (see section 6) |
 | Website | https://www.ahmedalsakkaf.com |
@@ -65,8 +65,8 @@ Ahmed is a software engineer by profession and a designer by nature. He sees him
 
 | Role | Company | Type | Period | Location |
 |---|---|---|---|---|
-| UI/UX Designer | CodeSwift | Full-time | Feb 2026 – present | Rawalpindi, Pakistan · on-site |
-| Product Designer (UI/UX) | BangoPure | Full-time | Mar 2026 – present | England, UK · remote |
+| UI/UX Designer | CodeSwift | Full-time | Feb 2026 – Dec 2026 | Rawalpindi, Pakistan · on-site |
+| Product Designer (UI/UX) | BangoPure | Full-time | Mar 2026 – Sep 2026 | England, UK · remote |
 | Full Stack Developer | Fiverr | Freelance | Jan 2025 – Jan 2026 | Remote |
 | UI Designer | InternnCraft | Internship | Jul – Sep 2024 | Pakistan · remote |
 | UI/UX + Frontend Developer | Internee.pk | Internship | Jun – Aug 2024 | Pakistan · remote |
@@ -292,7 +292,7 @@ All at `https://www.ahmedalsakkaf.com/journal/<slug>`:
 
 **Is Ahmed a designer or a developer?** Both. He's a software engineer by degree and profession and a product designer by practice. He can design a product, build it, or both.
 
-**Is he available for work?** He works full-time at CodeSwift and BangoPure and also takes freelance projects. Visitors should send a brief through the contact page to check availability.
+**Is he available for work?** Yes. He left BangoPure in September 2026 and CodeSwift in December 2026, and he is open to a full-time role (such as the Software Engineer role at Avefold) as well as freelance projects. Visitors should send a brief through the contact page to check availability.
 
 **Does he work remotely?** Yes. He works with clients in Europe, the US and the Gulf from Pakistan (UTC+5).
 

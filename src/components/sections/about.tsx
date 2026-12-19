@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { education, experience, quvoStory, site, stats, toolkit } from "@/lib/content";
 import { Icon } from "@/components/ui/icon";
 import { EASE, Reveal, SplitText } from "@/components/ui/reveal";
+import { Mark, Marked } from "@/components/ui/marked";
 
 export function About() {
   return (
@@ -14,8 +15,8 @@ export function About() {
         <div className="about-aside">
           <SplitText id="about-title" className="h2" lines={["About me"]} />
           <Reveal y={40}>
-            <figure className="about-portrait">
-              <Image src="/avatars/calm.webp" alt="Ahmed’s avatar, calm with hands together" width={480} height={630} sizes="(max-width: 960px) 30vw, 420px" />
+            <figure className="avatar-card about-portrait">
+              <Image src="/avatars/rock.webp" alt="Ahmed’s avatar throwing rock-on hands" width={567} height={618} sizes="(max-width: 960px) 40vw, 420px" />
             </figure>
           </Reveal>
         </div>
@@ -24,7 +25,7 @@ export function About() {
           <Reveal>
             <p className="lead">
               Software engineer by profession, designer by nature. Most projects need a designer, a developer and someone who can work out
-              what’s really going wrong. <span className="muted">I’m all three.</span>
+              what’s really going wrong. <Mark>I’m all three.</Mark>
             </p>
           </Reveal>
 
@@ -102,7 +103,9 @@ export function About() {
             </Reveal>
             {quvoStory.body.map((paragraph, i) => (
               <Reveal key={i} delay={0.05 * i}>
-                <p className="body-lg">{paragraph}</p>
+                <p className="body-lg">
+                  <Marked text={paragraph} />
+                </p>
               </Reveal>
             ))}
           </div>

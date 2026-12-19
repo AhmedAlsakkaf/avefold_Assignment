@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { chatSuggestions, site } from "@/lib/content";
+import { site } from "@/lib/content";
 import { Icon } from "@/components/ui/icon";
 import { EASE, Reveal, SplitText } from "@/components/ui/reveal";
 import { RichText } from "@/components/ui/rich-text";
@@ -107,29 +107,10 @@ export function Ask() {
       <div className="container ask-grid">
         <div className="ask-copy">
           <SplitText id="ask-title" className="h2" lines={["Ask me", "anything."]} />
-          <Reveal delay={0.1}>
-            <p className="body-lg">An assistant that knows my projects, experience and way of working. Ask it what you’d ask me.</p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <div className="chips">
-              {chatSuggestions.map((suggestion) => (
-                <button
-                  key={suggestion}
-                  type="button"
-                  className="chip"
-                  disabled={busy}
-                  onClick={() => {
-                    send(suggestion);
-                    inputRef.current?.focus({ preventScroll: true });
-                  }}
-                >
-                  {suggestion}
-                </button>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal delay={0.2} y={60} style={{ marginTop: "auto" }}>
-            <Image className="ask-avatar" src="/avatars/wow.webp" alt="" width={441} height={659} sizes="240px" />
+          <Reveal y={60} amount={0.2} className="avatar-card-wrap">
+            <figure className="avatar-card">
+              <Image src="/avatars/wow.webp" alt="" width={441} height={659} sizes="(max-width: 960px) 50vw, 26vw" />
+            </figure>
           </Reveal>
         </div>
 
@@ -138,7 +119,7 @@ export function Ask() {
             <div className="chat-card">
               <header className="chat-head">
                 <span className="chat-head-avatar">
-                  <Image src="/avatars/wink.webp" alt="" width={88} height={125} />
+                  <Image src="/avatars/wink-head.webp" alt="" width={108} height={108} />
                 </span>
                 <span className="chat-head-name">
                   Ahmed <Icon name="arrowRight" size={13} style={{ opacity: 0.5 }} />

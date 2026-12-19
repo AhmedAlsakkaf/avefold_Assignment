@@ -99,7 +99,7 @@ function useTicker(length: number, interval: number) {
   return index;
 }
 
-const SHOTS = ["neptune", "quvo", "jumanah", "codeswift"];
+const SHOTS = ["neptune", "quvo", "jumanah", "peak"];
 
 function ShotCycle() {
   const index = useTicker(SHOTS.length, 1600);

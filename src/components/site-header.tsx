@@ -68,7 +68,7 @@ export function SiteHeader() {
       <div className="header-inner container">
         <a className="brand" href="#top" onClick={(event) => goTo(event, "#top")} aria-label={`${site.name}, back to top`}>
           <span className="brand-avatar">
-            <Image src="/avatars/wink.webp" alt="" width={68} height={97} priority />
+            <Image src="/avatars/wink-head.webp" alt="" width={84} height={84} priority />
           </span>
           <span className="brand-text">
             <span className="brand-name">{site.name}</span>
@@ -76,32 +76,29 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav className="nav-pill glass" aria-label="Sections" onMouseLeave={() => setHovered(null)}>
-          {navLinks.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              className="nav-link"
-              data-active={active === link.id}
-              aria-current={active === link.id ? "location" : undefined}
-              onMouseEnter={() => setHovered(link.id)}
-              onFocus={() => setHovered(link.id)}
-              onBlur={() => setHovered(null)}
-              onClick={(event) => goTo(event, `#${link.id}`)}
-            >
-              {indicator === link.id ? (
-                <motion.span layoutId="nav-indicator" className="nav-indicator" transition={{ type: "spring", bounce: 0.18, duration: 0.55 }} />
-              ) : null}
-              <span>{link.label}</span>
-            </a>
-          ))}
-        </nav>
-
-        <div className="header-actions glass">
+        <div className="header-pill glass">
+          <nav className="nav-links" aria-label="Sections" onMouseLeave={() => setHovered(null)}>
+            {navLinks.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                className="nav-link"
+                data-active={active === link.id}
+                aria-current={active === link.id ? "location" : undefined}
+                onMouseEnter={() => setHovered(link.id)}
+                onFocus={() => setHovered(link.id)}
+                onBlur={() => setHovered(null)}
+                onClick={(event) => goTo(event, `#${link.id}`)}
+              >
+                {indicator === link.id ? (
+                  <motion.span layoutId="nav-indicator" className="nav-indicator" transition={{ type: "spring", bounce: 0.18, duration: 0.55 }} />
+                ) : null}
+                <span>{link.label}</span>
+              </a>
+            ))}
+          </nav>
+          <span className="header-divider" aria-hidden="true" />
           <ThemeToggle />
-          <a href="#contact" className="btn btn--ink btn--sm header-cta" onClick={(event) => goTo(event, "#contact")}>
-            Let’s talk
-          </a>
           <button
             type="button"
             className="icon-btn menu-btn"
